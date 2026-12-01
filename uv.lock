@@ -325,7 +325,7 @@ avro = [
 
 [[package]]
 name = "confluent-kafka-helpers"
-version = "1.8.0rc4"
+version = "1.8.0rc5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "confluent-kafka", extra = ["avro"] },
@@ -333,9 +333,9 @@ dependencies = [
     { name = "opentelemetry-semantic-conventions" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/d5/64b4ebcde86436b4fdd884097d07095a18e204c89904a559691ed63f84f5/confluent_kafka_helpers-1.8.0rc4.tar.gz", hash = "sha256:ea990595e86bffca9bcc999de257b8380f8020710763301a957372297e3e1525", size = 41151, upload-time = "2026-11-26T14:24:48.785Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f1/72/a36cedc68f3e0d2c456998f3f610c900aafb1940680cf55092d3d0b9a9fa/confluent_kafka_helpers-1.8.0rc5.tar.gz", hash = "sha256:487ada6df49ba15123804a03d9e2ae1b5226e323de2cf76d1e9839df12100806", size = 42339, upload-time = "2026-12-01T12:21:05.895Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/99/f1/15d0a087aa69e619d798916588a0abcdab3ebd1e8bc8b144cd34568602cc/confluent_kafka_helpers-1.8.0rc4-py3-none-any.whl", hash = "sha256:e2c317c661eee18551316883bffd26d2d9ec89d7ab688b2b0d4ece61ca21d14f", size = 47590, upload-time = "2026-11-26T14:24:47.926Z" },
+    { url = "https://files.pythonhosted.org/packages/21/65/14edd83f03f92d3ba6bf013dbcf8f514f6c61fdafb667a6885dbbf9f91c8/confluent_kafka_helpers-1.8.0rc5-py3-none-any.whl", hash = "sha256:cd1bfb854c5ba135687470aa28bd04e2ca3505e7f610a9c5ff18def47a6d0efc", size = 48540, upload-time = "2026-12-01T12:21:04.802Z" },
 ]
 
 [[package]]
@@ -535,7 +535,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cnamedtuple", marker = "extra == 'cnamedtuple'", specifier = ">=0.1.6" },
-    { name = "confluent-kafka-helpers", specifier = ">=1.8.0rc4" },
+    { name = "confluent-kafka-helpers", specifier = ">=1.8.0rc5" },
     { name = "hiredis", marker = "extra == 'redis'", specifier = ">=0.2.0" },
     { name = "jsonpickle", specifier = ">=0.9.6" },
     { name = "pydantic", marker = "extra == 'pydantic'", specifier = ">=2" },
