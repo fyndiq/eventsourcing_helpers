@@ -1,3 +1,11 @@
+## v2.4.6 (2026-12-03)
+
+### Fix
+
+- mask URL passwords with urlsplit instead of a regex ([#134](https://github.com/fyndiq/eventsourcing_helpers/pull/134))
+- redact credentials in snapshot and offset watchdog backend logs ([#134](https://github.com/fyndiq/eventsourcing_helpers/pull/134))
+- redact credentials in message bus backend log ([#134](https://github.com/fyndiq/eventsourcing_helpers/pull/134))
+
 ## v2.4.5 (2026-11-24)
 
 ### Fix
