@@ -88,7 +88,10 @@ def pipeline():
                 },
             },
             producer=lambda config, **kwargs: AvroProducer(
-                config, schema_registry=lambda _: registry, **kwargs
+                config,
+                schema_registry=lambda _: registry,
+                schema_registry_client=lambda _: registry,
+                **kwargs,
             ),
             get_offset_watchdog_config=lambda _: None,
         )
