@@ -1,3 +1,26 @@
+## v2.5.0 (2026-12-09)
+
+### Feat
+
+- expose event dispatch results to batch handlers ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- integrate producer-wide batch delivery and record processing spans ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- confirm Kafka delivery before acknowledging batches ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+
+### Fix
+
+- propagate mock batch headers from current context ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- Apply suggestion from @viktormelker ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- reuse sequential handling and producer delivery in batches ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- delegate batch delivery and model mock partition offsets ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- declare minimum Kafka batch dependency ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- pin published Kafka batch release candidate ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- pin batch Kafka helpers for CI ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+- defer batch mock shutdown helper import ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+
+### Refactor
+
+- align batch fixture name and Kafka imports ([#140](https://github.com/fyndiq/eventsourcing_helpers/pull/140))
+
 ## v2.4.6 (2026-12-03)
 
 ### Fix
