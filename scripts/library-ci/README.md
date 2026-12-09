@@ -14,7 +14,7 @@ Adapted from `fyndiq/confluent_kafka_helpers` PR #118 at
 `16d91b66342583d2f8bdd61386bdb390a3ea87e5` (originally vendored from
 `fyndiq/.github` at `247d8aacd52026d43e18d9cefd1b1097b3bc900c`).
 Local extensions publish the same retained bytes to qlty and public PyPI.
-For setup, releases, and recovery, see [Releases](../../docs/releases.md).
+For service verification, releases, and recovery, see [Releases](../../docs/releases.md).
 
 Run the tests from the repository root:
 
