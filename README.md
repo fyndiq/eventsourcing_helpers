@@ -9,15 +9,59 @@ A Python library for practicing the event sourcing pattern using DDD.
 
 ## Installation
 
-Python 3.11 or newer is required.
+Python 3.11 or newer is required. Create or activate a virtual environment before installing. From public PyPI:
 
 ```sh
 uv venv
 uv pip install --index https://pypi.org/simple eventsourcing-helpers
 ```
 
-See [Releases](docs/releases.md) for installation from qlty, prereleases, and
-publication recovery.
+For qlty, configure Google Application Default Credentials with access to its Artifact Registry repository, then install the Google keyring helper and package:
+
+```sh
+uv tool install --with keyrings.google-artifactregistry-auth==1.1.2 keyring==25.7.0
+uv pip install --index https://oauth2accesstoken@europe-north1-python.pkg.dev/fyndiq/qlty/simple/ --keyring-provider subprocess eventsourcing-helpers
+```
+
+For a specific version, use `eventsourcing-helpers==<version>` in either install command.
+
+### uv projects using qlty
+
+The `uv pip install --index` command above gives qlty priority but permits fallback to public PyPI when a package is absent. For a uv project that must resolve both `eventsourcing-helpers` and its transitive dependency `confluent-kafka-helpers` only from qlty, merge this configuration into the consuming project's root `pyproject.toml`. Preserve its other dependencies and uv settings. If `qlty` is already defined, reuse it without changing its `explicit` or `default` settings; other private dependencies may rely on them:
+
+```toml
+[project]
+dependencies = ["eventsourcing-helpers>=2.5.0,<3"]
+
+[tool.uv]
+keyring-provider = "subprocess"
+constraint-dependencies = ["confluent-kafka-helpers>=1.8.0"]
+
+[[tool.uv.index]]
+name = "qlty"
+url = "https://oauth2accesstoken@europe-north1-python.pkg.dev/fyndiq/qlty/simple/"
+explicit = true
+
+[tool.uv.sources]
+eventsourcing-helpers = { index = "qlty" }
+confluent-kafka-helpers = { index = "qlty" }
+```
+
+Use the same Google Application Default Credentials and keyring helper described above. In this example, the explicit index serves only packages assigned to it; other dependencies can still resolve from public PyPI.
+
+A library's published dependency metadata names its dependencies without carrying its uv source configuration into consuming projects. Configure both source mappings in the consumer. With uv 0.13.5, the versioned root constraint also activates the source mapping for the transitive Kafka helper; the mapping alone or a constraint without a version specifier does not. The `>=1.8.0` constraint matches the requirement published by `eventsourcing-helpers` 2.5.0. It keeps the Kafka helper transitive without adding another version restriction. See uv's [dependency sources](https://docs.astral.sh/uv/concepts/projects/dependencies/#dependency-sources) and [constraints](https://docs.astral.sh/uv/reference/settings/#constraint-dependencies).
+
+Update the lockfile, upgrading the two helpers if they are already locked:
+
+```sh
+uv lock --upgrade-package eventsourcing-helpers --upgrade-package confluent-kafka-helpers
+```
+
+Before installing, inspect both helpers' entries in `uv.lock`. Each `source.registry` must be `https://europe-north1-python.pkg.dev/fyndiq/qlty/simple/`, and its wheel and sdist URLs, where present, must point to that Artifact Registry repository. Check the selected versions and review other lockfile changes before committing it. Then verify installation from the lockfile with a fresh cache:
+
+```sh
+uv sync --frozen --no-cache
+```
 
 ## Development
 
@@ -29,7 +73,7 @@ and source distribution. `just fix` formats library code and tests;
 Use Conventional Commit messages. Package changes need `fix:`, `feat:`, or a
 breaking-change marker so Commitizen can calculate the next version. CI validates
 all introduced commit messages, builds distributions, and previews the release.
-Merges to `master` publish through the [Release workflow](docs/releases.md).
+Merges to `master` publish through the release workflow. See [Releases](docs/releases.md) for service verification, pre-releases, and recovery.
 Direct uploads through `just publish` are disabled.
 
 ## Kafka batch processing
