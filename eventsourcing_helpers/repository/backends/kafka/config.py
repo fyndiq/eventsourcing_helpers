@@ -2,18 +2,20 @@ from collections import defaultdict
 from copy import deepcopy
 
 
+def _get_connection_config(config):
+    return {
+        "bootstrap.servers": config.get("bootstrap.servers"),
+        "schema.registry.url": config.get("schema.registry.url"),
+    }
+
+
 def get_producer_config(config):
     config = deepcopy(config)
     producer_config = config.get("producer")
     if not producer_config or not producer_config.get("enabled", True):
         return None
 
-    producer_config.update(
-        {
-            "bootstrap.servers": config.get("bootstrap.servers"),
-            "schema.registry.url": config.get("schema.registry.url"),
-        }
-    )
+    producer_config.update(_get_connection_config(config))
     return producer_config
 
 
@@ -24,16 +26,6 @@ def get_loader_config(config):
         return None
 
     loader_config = defaultdict(dict, loader_config)
-    loader_config.update(
-        {
-            "bootstrap.servers": config.get("bootstrap.servers"),
-            "schema.registry.url": config.get("schema.registry.url"),
-        }
-    )
-    loader_config["consumer"].update(
-        {
-            "bootstrap.servers": config.get("bootstrap.servers"),
-            "schema.registry.url": config.get("schema.registry.url"),
-        }
-    )
+    loader_config.update(_get_connection_config(config))
+    loader_config["consumer"].update(_get_connection_config(config))
     return loader_config
